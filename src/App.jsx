@@ -12,6 +12,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Read from './components/read';
 import Create from './components/create';
+import Edit from "./Edit";
 function App() {
   const [count, setCount] = useState(0)
 
@@ -33,10 +34,14 @@ function App() {
           <Route path='/' element={<Content></Content>}></Route>
           <Route path='/read' element={<Read />}></Route>
           <Route path='/create' element={<Create />}></Route>
+          <Route path="/edit/:id" element={<Edit />} />
         </Routes>
       </BrowserRouter>
     </>
   )  
 }
+
+
+
 
 export default App
