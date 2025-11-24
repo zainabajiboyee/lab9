@@ -34,6 +34,7 @@ function App() {
           <Route path='/' element={<Content></Content>}></Route>
           <Route path='/read' element={<Read />}></Route>
           <Route path='/create' element={<Create />}></Route>
+          {/* route for editing a movie, the id captures the movies unique ID and loads the edit component */}
           <Route path="/edit/:id" element={<Edit />} />
         </Routes>
       </BrowserRouter>

@@ -1,34 +1,43 @@
+// Edit.js
+
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
 
-function Edit() {
-  const { id } = useParams();              // gets the movie id from the URL
-  const navigate = useNavigate();          // to redirect after saving
+export default function Edit(props) {
+  // gets the movie id from the URL
+  const { id } = useParams();
+  // to redirect after saving
+  const navigate = useNavigate();
 
   // state to hold the movie data in the form
   const [movie, setMovie] = useState({
     title: "",
-    director: "",
     year: "",
-    genre: "",
+    poster: "",
   });
 
   const [loading, setLoading] = useState(true);
 
-  // this loads the movie data when the component mounts
+  // this loads the movie data when the component mounts (axios version)
   useEffect(() => {
-    fetch(`http://localhost:3000/movies/${id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setMovie(data);
+    axios
+      .get("http://localhost:3000/api/movie/" + id)
+      .then((response) => {
+        setMovie({
+          title: response.data.title,
+          year: response.data.year,
+          poster: response.data.poster,
+        });
         setLoading(false);
       })
-      .catch((err) => {
-        console.error("Error loading movie:", err);
+      .catch((error) => {
+        console.log(error);
         setLoading(false);
       });
   }, [id]);
 
+  // handle changes to any input field
   const handleChange = (e) => {
     const { name, value } = e.target;
     setMovie((prev) => ({
@@ -37,25 +46,22 @@ function Edit() {
     }));
   };
 
-  // submit the updated movie back to the API
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // submit the updated movie back to the API (axios version)
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
-    fetch(`http://localhost:3000/movies/${id}`, {
-      method: "PUT", 
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(movie),
-    })
+    const newMovie = { id, ...movie };
+
+    axios
+      .put("http://localhost:4000/api/movie/" + id, newMovie)
       .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to update movie");
-        }
+        console.log(res.data);
         // go back to the read/list page
         navigate("/read");
       })
-      .catch((err) => console.error("Error updating movie:", err));
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   if (loading) return <p>Loading...</p>;
@@ -64,46 +70,47 @@ function Edit() {
     <div>
       <h2>Edit Movie</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>Title: </label>
+        <div className="form-group">
+          <label>Movie Title: </label>
           <input
+            type="text"
             name="title"
+            className="form-control"
             value={movie.title}
             onChange={handleChange}
           />
         </div>
 
-        <div>
-          <label>Director: </label>
+        <div className="form-group">
+          <label>Release Year: </label>
           <input
-            name="director"
-            value={movie.director}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label>Year: </label>
-          <input
+            type="text"
             name="year"
+            className="form-control"
             value={movie.year}
             onChange={handleChange}
           />
         </div>
 
-        <div>
-          <label>Genre: </label>
+        <div className="form-group">
+          <label>Poster URL: </label>
           <input
-            name="genre"
-            value={movie.genre}
+            type="text"
+            name="poster"
+            className="form-control"
+            value={movie.poster}
             onChange={handleChange}
           />
         </div>
 
-        <button type="submit">Save Changes</button>
+        <div className="form-group">
+          <input
+            type="submit"
+            value="Edit Movie"
+            className="btn btn-primary"
+          />
+        </div>
       </form>
     </div>
   );
 }
-
-export default Edit;
