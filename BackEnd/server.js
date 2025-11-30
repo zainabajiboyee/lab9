@@ -89,3 +89,19 @@ app.put('/api/movie/:id', async (req, res) => {
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
+
+app.delete('/api/movie/:id', async (req, res) => {
+    try {
+        console.log('Deleting movie with ID:', req.params.id);
+
+        const movie = await Movie.findByIdAndDelete(req.params.id);
+
+        res.status(200).send({
+            message: "Movie deleted successfully",
+            movie: movie
+        });
+    } catch (error) {
+        console.error("Error deleting movie:", error);
+        res.status(500).send({ message: "Error deleting movie" });
+    }
+});

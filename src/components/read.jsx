@@ -1,38 +1,38 @@
 import { useEffect, useState } from "react";
-import axios from 'axios';
+import axios from "axios";
 import Movies from "./movies";
-import { Link } from "react-router-dom";
 
 const Read = () => {
-    const [myMovies, setMovie] = useState([]);
+  // state to store movies from the API
+  const [myMovies, setMovie] = useState([]);
 
-    useEffect(
-        () => {
-            //do some http client work
-            axios.get('http://localhost:3000/api/movies')
-                .then((response) => {
-                    console.log(response.data.myArray);
-                    setMovie(response.data.myArray);
-                })
-                .catch((error) => { console.log(error) });
-        }, []
-    );
+  // function to reload movie data from the server
+  const Reload = () => {
+    console.log("Reloading movie data...");
+    axios
+      .get("http://localhost:3000/api/movies")
+      .then((response) => {
 
-    {movies.map((movie) => (
-  <div key={movie.id}>
-    <p>{movie.title}</p>
-    <Link to={`/edit/${movie.id}`}>
-      <button>Edit</button>
-    </Link>
-  </div>
-))}
+        console.log(response.data.myArray);
+        setMovie(response.data.myArray);
+      })
+      .catch((error) => {
+        console.error("Error reloading data:", error);
+      });
+  };
 
-    return (
-        <div>
-            <h1>Hello from Read component</h1>
-            <Movies myMovies={myMovies}></Movies>
-        </div>
-    );
-}
+  // load data on first render
+  useEffect(() => {
+    Reload();// Calls reload function once 
+  }, []);
+
+  return (
+    <div>
+      <h1>Hello from Read component</h1>
+      {/* Pass movies + reload function down to Movies */}
+      <Movies myMovies={myMovies} ReloadData={Reload} />
+    </div>
+  );
+};
 
 export default Read;
