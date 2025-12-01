@@ -5,7 +5,7 @@ function Movies(props) {
   return (
     <>
     
-      {props.myMovies.map((movie) => ( // Component that loops through all movies and renders MovieItem for each one
+      {props.myMovies.map((movie) => ( 
         <MovieItem
           mymovie={movie}
           key={movie._id}

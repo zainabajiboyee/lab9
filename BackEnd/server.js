@@ -90,18 +90,20 @@ app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
 
+//route to delete a specific movie by ID
 app.delete('/api/movie/:id', async (req, res) => {
     try {
         console.log('Deleting movie with ID:', req.params.id);
-
+      //finds movie by id and deletes it from mongo db
         const movie = await Movie.findByIdAndDelete(req.params.id);
-
+      //sends confirmation response to frontend
         res.status(200).send({
             message: "Movie deleted successfully",
             movie: movie
         });
     } catch (error) {
         console.error("Error deleting movie:", error);
+        //error if something goes wrong
         res.status(500).send({ message: "Error deleting movie" });
     }
 });

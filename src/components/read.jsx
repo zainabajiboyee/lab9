@@ -12,7 +12,7 @@ const Read = () => {
     axios
       .get("http://localhost:3000/api/movies")
       .then((response) => {
-
+        //the backend returns array, so the state is updated with response.data.myArray
         console.log(response.data.myArray);
         setMovie(response.data.myArray);
       })
